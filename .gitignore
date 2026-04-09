@@ -1,15 +1,20 @@
 # See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
-# Compiled output
+# Angular build output
 /dist
-/tmp
 /out-tsc
-/bazel-out
+/.angular/cache
 
-# Node
+# Node dependencies and logs
 /node_modules
-npm-debug.log
-yarn-error.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.*
 
 # IDEs and editors
 .idea/
@@ -30,13 +35,12 @@ yarn-error.log
 .history/*
 
 # Miscellaneous
-/.angular/cache
-.sass-cache/
-/connect.lock
+/.sass-cache
 /coverage
+/typings
+/connect.lock
 /libpeerconnection.log
 testem.log
-/typings
 __screenshots__/
 
 # System files

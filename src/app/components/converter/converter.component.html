@@ -1,0 +1,33 @@
+<div class="converter-container">
+    <h1>Currency Converter</h1>
+
+    <div class="form-field">
+        <label for="amount">Quantidade:</label>
+        <input id="amount" name="amount" type="number" [(ngModel)]="amount" (ngModelChange)="convert()" placeholder="Amount" />
+    </div>
+
+    <div class="form-field">
+        <label for="fromCurrency">De:</label>
+        <select id="fromCurrency" name="fromCurrency" [(ngModel)]="fromCurrency" (ngModelChange)="convert()">
+            <option *ngFor="let currency of currencies" [value]="currency">{{ currency }}</option>
+        </select>
+    </div>
+
+    <div class="form-field">
+        <label for="toCurrency">Para:</label>
+        <select id="toCurrency" name="toCurrency" [(ngModel)]="toCurrency" (ngModelChange)="convert()">
+            <option *ngFor="let currency of currencies" [value]="currency">{{ currency }}</option>
+        </select>
+    </div>
+
+    <div *ngIf="isLoading">
+        <p>Carregando...</p>
+    </div>
+    <div *ngIf="!isLoading && convertedAmount !== null">
+        <p>{{ amount }} {{ fromCurrency }} = {{ convertedAmount.toFixed(2) }} {{ toCurrency }}</p>
+        <p *ngIf="lastUpdated">Última atualização: {{ lastUpdated }}</p>
+    </div>
+</div>
+<div class="source-info">
+    Taxas buscadas de https://api.exchangerate-api.com/v4/latest
+</div>

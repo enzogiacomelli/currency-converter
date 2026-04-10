@@ -1,5 +1,7 @@
 # CurrencyConverter
 
+Projeto feito com muito uso de AI utilizandogithub copilot, basicamente um projeto em vibe coding.
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.5.
 
 ## Development server
